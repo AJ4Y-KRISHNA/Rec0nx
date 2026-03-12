@@ -1,0 +1,56 @@
+[
+  {
+    "ts": "2026-03-11T20:43:11.059936",
+    "target": "https://owasp.org/www-project-vulnerable-web-applications-directory/",
+    "open_ports": 0,
+    "vulns": 0
+  },
+  {
+    "ts": "2026-03-11T20:49:17.212860",
+    "target": "https://icet.ac.in/",
+    "open_ports": 0,
+    "vulns": 0
+  },
+  {
+    "ts": "2026-03-11T20:51:41.947551",
+    "target": "https://pentest-ground.com:4280/",
+    "open_ports": 0,
+    "vulns": 0
+  },
+  {
+    "ts": "2026-03-11T21:14:18.812654",
+    "target": "example.com",
+    "open_ports": 4,
+    "vulns": 20
+  },
+  {
+    "ts": "2026-03-11T21:15:03.875417",
+    "target": "127.0.0.1",
+    "open_ports": 5,
+    "vulns": 20
+  },
+  {
+    "ts": "2026-03-11T21:15:09.754369",
+    "target": "127.0.0.1",
+    "open_ports": 20,
+    "vulns": 73
+  },
+  {
+    "ts": "2026-03-11T21:16:14.712598",
+    "target": "127.0.0.1",
+    "open_ports": 0,
+    "vulns": 0
+  },
+  {
+    "ts": "2026-03-11T21:16:27.786321",
+    "target": "127.0.0.1",
+    "open_ports": 5,
+    "vulns": 0
+  },
+  {
+    "ts": "2026-03-11T21:18:51.519463",
+    "target": "https://pentest-ground.com:4280/",
+    "open_ports": 0,
+    "vulns": 0
+  }
+]

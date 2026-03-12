@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rec0nx Sample Report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sample Scan Output</h1>
+      <p>Example of the detailed website view produced by Rec0nx</p>
+    </header>
+
+    <section class="card">
+      <h2>Scan Summary</h2>
+      <p><strong>Scan ID:</strong> YRX-2026-0312-001</p>
+      <p><strong>Scan Time:</strong> 12 Mar 2026 22:35 IST</p>
+      <p><strong>Targets Scanned:</strong> 2</p>
+      <p><strong>Engine:</strong> Nmap + Nikto + SSL Analyzer + CVE Intelligence</p>
+      <p><strong>Risk Rating:</strong> HIGH</p>
+    </section>
+
+    <section class="card">
+      <h2>Target Overview</h2>
+      <table>
+        <thead><tr><th>Target</th><th>IP</th><th>Open Ports</th><th>Vulnerabilities</th><th>SSL Issues</th><th>WAF</th></tr></thead>
+        <tbody>
+          <tr><td>example.com</td><td>93.184.216.34</td><td>8</td><td>25</td><td>0</td><td>Cloudflare</td></tr>
+          <tr><td>192.168.1.22</td><td>Local Network</td><td>3</td><td>6</td><td>1</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>DNS and Subdomain Discovery</h2>
+      <p><strong>Target:</strong> example.com</p>
+      <table>
+        <thead><tr><th>Subdomain</th><th>IP Address</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>www.example.com</td><td>93.184.216.34</td><td>Active</td></tr>
+          <tr><td>api.example.com</td><td>93.184.216.35</td><td>Active</td></tr>
+          <tr><td>mail.example.com</td><td>93.184.216.36</td><td>Active</td></tr>
+          <tr><td>dev.example.com</td><td>93.184.216.37</td><td>Active</td></tr>
+        </tbody>
+      </table>
+      <p>Total Subdomains Found: 4</p>
+    </section>
+
+    <section class="card">
+      <h2>Open Ports and Service Detection</h2>
+      <p><strong>Target:</strong> example.com</p>
+      <table>
+        <thead><tr><th>Port</th><th>Service</th><th>Version</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td>22</td><td>SSH</td><td>OpenSSH 8.2</td><td>Medium</td></tr>
+          <tr><td>80</td><td>HTTP</td><td>Apache 2.4.49</td><td>High</td></tr>
+          <tr><td>443</td><td>HTTPS</td><td>Apache 2.4.49</td><td>High</td></tr>
+          <tr><td>3306</td><td>MySQL</td><td>MySQL 5.7</td><td>Critical</td></tr>
+        </tbody>
+      </table>
+      <p>Detected using: <code>Nmap -sV -O -Pn --top-ports 1000</code></p>
+    </section>
+
+    <section class="card">
+      <h2>SSL/TLS Security Analysis</h2>
+      <p><strong>Target:</strong> example.com</p>
+      <table>
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>TLS Version</td><td>TLS 1.2</td></tr>
+          <tr><td>Certificate Expiry</td><td>2026-09-22</td></tr>
+          <tr><td>Weak Cipher</td><td>Not Detected</td></tr>
+          <tr><td>Self Signed</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p><strong>SSL Risk Level:</strong> Low</p>
+    </section>
+
+    <section class="card">
+      <h2>CVE Intelligence (NVD)</h2>
+      <table>
+        <thead><tr><th>CVE ID</th><th>Service</th><th>CVSS</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>CVE-2021-41773</td><td>Apache 2.4.49</td><td>9.8</td><td>Critical</td></tr>
+          <tr><td>CVE-2022-23943</td><td>Apache</td><td>7.5</td><td>High</td></tr>
+          <tr><td>CVE-2021-44228</td><td>Log4j</td><td>10.0</td><td>Critical</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Web Application Firewall</h2>
+      <table>
+        <thead><tr><th>Target</th><th>WAF Detected</th><th>Vendor</th></tr></thead>
+        <tbody>
+          <tr><td>example.com</td><td>Yes</td><td>Cloudflare</td></tr>
+          <tr><td>192.168.1.22</td><td>No</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>MITRE ATT&CK Mapping</h2>
+      <table>
+        <thead><tr><th>Technique ID</th><th>Name</th><th>Finding</th></tr></thead>
+        <tbody>
+          <tr><td>T1046</td><td>Network Service Scanning</td><td>Open port discovery</td></tr>
+          <tr><td>T1190</td><td>Exploit Public Facing App</td><td>Apache CVE</td></tr>
+          <tr><td>T1557</td><td>Adversary-in-the-Middle</td><td>Weak SSL</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Exploit Suggestions</h2>
+      <table>
+        <thead><tr><th>CVE</th><th>Exploit Source</th><th>Exploit ID</th></tr></thead>
+        <tbody>
+          <tr><td>CVE-2021-41773</td><td>ExploitDB</td><td>50383</td></tr>
+          <tr><td>CVE-2021-44228</td><td>Metasploit</td><td>exploit/multi/http/log4shell</td></tr>
+        </tbody>
+      </table>
+      <p><code>msfconsole; use exploit/multi/http/log4shell; set RHOST example.com; run</code></p>
+    </section>
+
+    <section class="card">
+      <h2>Attack Path Visualization</h2>
+      <p>Recon -> Service Detection -> CVE -> Exploit</p>
+      <p>Example path: Open Port 80 -> Apache 2.4.49 -> CVE-2021-41773 -> Path Traversal -> RCE</p>
+    </section>
+
+    <section class="card">
+      <h2>Compliance Mapping</h2>
+      <table>
+        <thead><tr><th>Finding</th><th>PCI-DSS</th><th>HIPAA</th><th>NIST</th></tr></thead>
+        <tbody>
+          <tr><td>HTTP without TLS</td><td>Fail</td><td>Warning</td><td>SC-13</td></tr>
+          <tr><td>Server Info Disclosure</td><td>Warning</td><td>Warning</td><td>SI-11</td></tr>
+          <tr><td>Outdated Software</td><td>Fail</td><td>Fail</td><td>SI-2</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Final Dashboard Metrics</h2>
+      <p><strong>Risk Level:</strong> HIGH</p>
+      <p><strong>Targets Scanned:</strong> 2 | <strong>Open Ports:</strong> 11 | <strong>Total Vulns:</strong> 31 | <strong>Critical CVEs:</strong> 3 | <strong>Attack Paths:</strong> 2 | <strong>Compliance Violations:</strong> 5</p>
+    </section>
+  </div>
+</body>
+</html>

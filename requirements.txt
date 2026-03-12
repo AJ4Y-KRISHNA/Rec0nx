@@ -1,0 +1,8 @@
+﻿python-nmap
+dnspython
+requests
+PyQt5
+networkx
+matplotlib
+Flask
+fpdf

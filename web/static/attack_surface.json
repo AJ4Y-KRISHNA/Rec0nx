@@ -1,0 +1,12 @@
+{
+  "target": "https://pentest-ground.com:4280/",
+  "assets": [
+    {
+      "name": "https://pentest-ground.com:4280/",
+      "type": "Host",
+      "ports": []
+    }
+  ],
+  "services": [],
+  "subdomains": []
+}

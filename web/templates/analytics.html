@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rec0nx Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Security Dashboard Analytics</h1>
+      <p>Vulnerabilities, ports, and risk levels visualized.</p>
+    </header>
+    <section class="card">
+      <canvas id="sevChart" height="120"></canvas>
+    </section>
+    <section class="card">
+      <canvas id="riskChart" height="120"></canvas>
+    </section>
+  </div>
+<script>
+  fetch('{{ url_for('api_summary') }}').then(r => r.json()).then(data => {
+    const labels = data.map(d => d.target);
+    const vulnCounts = data.map(d => d.vulnerabilities);
+    const riskScores = data.map(d => d.risk_score);
+
+    new Chart(document.getElementById('sevChart'), {
+      type: 'bar',
+      data: { labels, datasets: [{ label: 'Vulnerabilities', data: vulnCounts, backgroundColor: '#1ef28f' }]},
+      options: { plugins: { legend: { display: false }}, scales: { y: { beginAtZero: true }}}
+    });
+
+    new Chart(document.getElementById('riskChart'), {
+      type: 'line',
+      data: { labels, datasets: [{ label: 'Risk Score (0-10)', data: riskScores, borderColor: '#0df5c9', tension: 0.3, fill: false }]},
+      options: { scales: { y: { beginAtZero: true, max: 10 }}}
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rec0nx Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Rec0nx Web</h1>
+      <p>Automated reconnaissance & vulnerability intelligence</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="{{ url_for('sample_report') }}" style="color:var(--accent); text-decoration:underline;">View sample report</a>
+        <a href="{{ url_for('graph_view') }}" style="color:var(--accent-2); text-decoration:underline;">Interactive attack graph</a>
+        <a href="{{ url_for('analytics') }}" style="color:var(--accent); text-decoration:underline;">Analytics dashboard</a>
+        <a href="{{ url_for('report') }}" style="color:var(--accent-2); text-decoration:underline;">Download PDF</a>
+        <a href="{{ url_for('demo') }}" style="color:var(--accent); text-decoration:underline;">Load demo data</a>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <h2>Run Scan (Autonomous)</h2>
+      <form method="post" action="{{ url_for('scan') }}">
+        <label for="targets">Targets (one per line)</label>
+        <textarea name="targets" id="targets" rows="4" placeholder="example.com&#10;1.1.1.1"></textarea>
+
+        <label for="nmap_args">Nmap arguments</label>
+        <input type="text" id="nmap_args" name="nmap_args" value="-sV -O -Pn --top-ports 1000">
+
+        <label class="checkbox"><input type="checkbox" name="with_nikto" value="1"> Run Nikto web scan</label>
+        <label class="checkbox"><input type="checkbox" name="show_graph" value="1"> Show attack graph popup (requires display)</label>
+
+        <button type="submit">Start Autonomous Recon</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Results</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Open Ports</th>
+            <th>Vulns</th>
+            <th>SSL Flags</th>
+            <th>WAF</th>
+            <th>Risk</th>
+            <th>Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in summary %}
+            <tr>
+              <td>{{ row[0] }}</td>
+              <td>{{ row[1] }}</td>
+              <td>{{ row[2] }}</td>
+              <td>{{ row[3] }}</td>
+              <td>{{ row[4] }}</td>
+              <td>{{ row[5] }}</td>
+              <td>{{ row[6] }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="empty">No scans yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

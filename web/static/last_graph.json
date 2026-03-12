@@ -1,0 +1,19 @@
+﻿{
+  "nodes": [
+    {"data": {"id": "target", "label": "example.com"}},
+    {"data": {"id": "80", "label": "Port 80 / HTTP"}},
+    {"data": {"id": "apache", "label": "Apache 2.4.49"}},
+    {"data": {"id": "cve1", "label": "CVE-2021-41773"}},
+    {"data": {"id": "rce", "label": "Path Traversal -> RCE"}},
+    {"data": {"id": "443", "label": "Port 443 / HTTPS"}},
+    {"data": {"id": "ssl", "label": "Weak TLS"}}
+  ],
+  "edges": [
+    {"data": {"source": "target", "target": "80", "label": "Service exposed"}},
+    {"data": {"source": "80", "target": "apache", "label": "Banner"}},
+    {"data": {"source": "apache", "target": "cve1", "label": "Known vuln"}},
+    {"data": {"source": "cve1", "target": "rce", "label": "Exploit"}},
+    {"data": {"source": "target", "target": "443", "label": "Service exposed"}},
+    {"data": {"source": "443", "target": "ssl", "label": "TLS finding"}}
+  ]
+}
